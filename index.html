@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILVER STORE — Інтернет-магазин технологій та аксесуарів</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #065f46 100%);
+    }
+    .product-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(6, 78, 59, 0.14);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="switchMainView('store')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-9 h-9 rounded-xl emerald-gradient flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          S
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-slate-900 text-lg block leading-none">SILVER STORE</span>
+          <span class="text-[11px] font-medium text-emerald-700 tracking-wider uppercase">Tech &amp; Lifestyle</span>
+        </div>
+      </button>
+
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="Пошук товарів у каталозі..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-emerald-600 focus:bg-white rounded-xl outline-none transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="auth-nav-area" class="flex items-center gap-2"></div>
+
+        <button
+          onclick="toggleCart(true)"
+          class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 transition"
+          aria-label="Кошик"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span
+            id="cart-badge"
+            class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shadow"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <section id="view-store">
+      <div class="emerald-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-medium mb-4 border border-white/10">
+              Офіційна гарантія • Швидка відправка по Україні
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+              Технології та аксесуари на кожен день
+            </h1>
+            <p class="text-emerald-100/90 text-base sm:text-lg mb-7 leading-relaxed">
+              Мінімалістичні смарт-годинники, бездротове аудіо та преміальні аксесуари. Замовляй онлайн або увійди в особистий кабінет для відстеження статусу доставки.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="#catalog-section"
+                class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-950/30"
+              >
+                Переглянути каталог
+              </a>
+              <div class="flex items-center gap-4 text-xs text-emerald-200/80 pl-2">
+                <span>✓ Відправка в день замовлення</span>
+                <span>✓ Гарантія 12 місяців</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="md:hidden mb-5">
+          <input
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Пошук товарів у каталозі..."
+            class="w-full px-4 py-2.5 text-sm bg-white border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <span id="products-count" class="text-xs font-medium text-slate-500"></span>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="view-orders" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Мої замовлення</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Історія покупок та актуальний статус доставки</p>
+        </div>
+        <button
+          onclick="switchMainView('store')"
+          class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 transition"
+        >
+          ← До каталогу
+        </button>
+      </div>
+      <div id="user-orders-list" class="space-y-4"></div>
+    </section>
+
+    <section id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Адміністратор</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Панель керування магазином</h2>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">Керування каталогом товарів та обробка замовлень клієнтів</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button
+            onclick="switchMainView('store')"
+            class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 transition"
+          >
+            Переглянути вітрину
+          </button>
+          <button
+            onclick="openProductModal()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition shadow-sm"
+          >
+            + Додати товар
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200">
+          <span class="text-xs font-medium text-slate-500 uppercase">Товарів у каталозі</span>
+          <p id="stat-products" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200">
+          <span class="text-xs font-medium text-slate-500 uppercase">Усього замовлень</span>
+          <p id="stat-orders" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200">
+          <span class="text-xs font-medium text-slate-500 uppercase">Загальна сума замовлень</span>
+          <p id="stat-revenue" class="text-2xl font-extrabold text-emerald-700 mt-1">0 ₴</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mb-6 border-b border-slate-200">
+        <button
+          id="admin-tab-products"
+          onclick="switchAdminTab('products')"
+          class="px-4 py-2.5 text-sm font-bold border-b-2 border-emerald-700 text-emerald-800 transition"
+        >
+          Товари та оголошення
+        </button>
+        <button
+          id="admin-tab-orders"
+          onclick="switchAdminTab('orders')"
+          class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition"
+        >
+          Замовлення клієнтів
+        </button>
+      </div>
+
+      <div id="admin-panel-products" class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+                <th class="py-3.5 px-4">Товар</th>
+                <th class="py-3.5 px-4">Категорія</th>
+                <th class="py-3.5 px-4">Ціна</th>
+                <th class="py-3.5 px-4">Наявність</th>
+                <th class="py-3.5 px-4 text-right">Дії</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-panel-orders" class="hidden space-y-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">SILVER STORE</span>
+        <span>© 2026 Усі права захищено.</span>
+      </div>
+      <div>Доставка по Україні • Оплата при отриманні або онлайн</div>
+    </div>
+  </footer>
+
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-900">Кошик покупок</h3>
+        <button onclick="toggleCart(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          ✕
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div id="cart-footer" class="p-5 border-t border-slate-200 bg-slate-50">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-medium text-slate-600">Разом до сплати:</span>
+          <span id="cart-total-price" class="text-xl font-extrabold text-slate-900">0 ₴</span>
+        </div>
+        <button
+          onclick="openCheckoutModal()"
+          class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition shadow-sm"
+        >
+          Оформити замовлення
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeAuthModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-extrabold text-slate-900">Особистий кабінет</h3>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl mb-5">
+        <button
+          id="auth-tab-login"
+          onclick="switchAuthTab('login')"
+          class="py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition"
+        >
+          Вхід
+        </button>
+        <button
+          id="auth-tab-register"
+          onclick="switchAuthTab('register')"
+          class="py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition"
+        >
+          Реєстрація
+        </button>
+      </div>
+
+      <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Логін</label>
+          <input
+            type="text"
+            id="login-username"
+            required
+            placeholder="Введіть ваш логін"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Пароль</label>
+          <input
+            type="password"
+            id="login-password"
+            required
+            placeholder="Введіть пароль"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition"
+        >
+          Увійти в акаунт
+        </button>
+      </form>
+
+      <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Придумайте логін</label>
+          <input
+            type="text"
+            id="reg-username"
+            required
+            minlength="3"
+            placeholder="Наприклад: oleg_k"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Придумайте пароль</label>
+          <input
+            type="password"
+            id="reg-password"
+            required
+            minlength="4"
+            placeholder="Мінімум 4 символи"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition"
+        >
+          Зареєструватися
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-extrabold text-slate-900">Оформлення замовлення</h3>
+        <button onclick="closeCheckoutModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <form onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Ім'я та прізвище отримувача</label>
+          <input
+            type="text"
+            id="checkout-name"
+            required
+            placeholder="Іван Коваленко"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Номер телефону</label>
+          <input
+            type="tel"
+            id="checkout-phone"
+            required
+            placeholder="+380 (__) ___-__-__"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Спосіб доставки</label>
+            <select
+              id="checkout-delivery"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none bg-white"
+            >
+              <option value="Нова Пошта">Нова Пошта</option>
+              <option value="Укрпошта">Укрпошта</option>
+              <option value="Кур'єр по місту">Кур'єр по місту</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Оплата</label>
+            <select
+              id="checkout-payment"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none bg-white"
+            >
+              <option value="Накладений платіж">При отриманні</option>
+              <option value="Оплата на картку">Оплата на картку</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Місто та номер відділення</label>
+          <input
+            type="text"
+            id="checkout-address"
+            required
+            placeholder="м. Київ, відділення №12"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-600">Сума замовлення:</span>
+          <span id="checkout-summary-total" class="text-lg font-extrabold text-emerald-700">0 ₴</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition"
+        >
+          Підтвердити замовлення
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeProductModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="product-modal-title" class="text-xl font-extrabold text-slate-900">Додати новий товар</h3>
+        <button onclick="closeProductModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <form onsubmit="handleProductSave(event)" class="space-y-4">
+        <input type="hidden" id="prod-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Назва товару</label>
+          <input
+            type="text"
+            id="prod-title"
+            required
+            placeholder="Наприклад: Бездротові навушники Silver Pro"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Категорія</label>
+            <input
+              type="text"
+              id="prod-category"
+              required
+              placeholder="Аудіо / Годинники / Аксесуари"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Ціна (грн)</label>
+            <input
+              type="number"
+              id="prod-price"
+              required
+              min="1"
+              placeholder="2490"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+            />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Посилання на фото (URL)</label>
+          <input
+            type="url"
+            id="prod-image"
+            required
+            placeholder="https://images.unsplash.com/..."
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Короткий опис</label>
+          <textarea
+            id="prod-desc"
+            rows="3"
+            required
+            placeholder="Основні характеристики та переваги товару..."
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 focus:border-emerald-600 rounded-xl outline-none"
+          ></textarea>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="prod-stock" checked class="w-4 h-4 accent-emerald-700 rounded" />
+          <label for="prod-stock" class="text-xs font-semibold text-slate-700">Є в наявності</label>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition"
+        >
+          Зберегти товар
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 border border-slate-700">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      {
+        id: 'p1',
+        title: 'Смарт-годинник Silver Watch Ultra',
+        category: 'Годинники',
+        price: 4290,
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+        desc: 'AMOLED-дисплей, захист від води IP68, автономність до 10 днів та моніторинг активності.',
+        inStock: true
+      },
+      {
+        id: 'p2',
+        title: 'Бездротові навушники Studio ANC',
+        category: 'Аудіо',
+        price: 3150,
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+        desc: 'Активне шумозаглушення, глибокий бас та до 35 годин роботи без підзарядки.',
+        inStock: true
+      },
+      {
+        id: 'p3',
+        title: 'Портативна колонка Emerald Sound',
+        category: 'Аудіо',
+        price: 1890,
+        image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80',
+        desc: 'Об’ємний звук 360°, вологозахищений корпус та швидке підключення Bluetooth 5.3.',
+        inStock: true
+      },
+      {
+        id: 'p4',
+        title: 'Магнітний павербанк MagSlim 10000',
+        category: 'Аксесуари',
+        price: 1450,
+        image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80',
+        desc: 'Ультратонкий алюмінієвий корпус, швидка бездротова зарядка 15W та USB-C PD.',
+        inStock: true
+      },
+      {
+        id: 'p5',
+        title: 'Механічна клавіатура KeyCraft Mini',
+        category: 'Аксесуари',
+        price: 2790,
+        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
+        desc: 'Компактний формат 75%, тихі перемикачі та підключення до трьох пристроїв одночасно.',
+        inStock: true
+      },
+      {
+        id: 'p6',
+        title: 'Шкіряний чохол-органайзер TechKit',
+        category: 'Аксесуари',
+        price: 980,
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+        desc: 'Зручне зберігання кабелів, зарядних блоків та накопичувачів у поїздках.',
+        inStock: false
+      }
+    ];
+
+    const defaultUsers = [
+      { username: 'admin', password: '123456789', role: 'admin' }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('silver_store_prod_v1_products')) || [...defaultProducts];
+    let users = JSON.parse(localStorage.getItem('silver_store_prod_v1_users')) || [...defaultUsers];
+    let orders = JSON.parse(localStorage.getItem('silver_store_prod_v1_orders')) || [];
+    let currentUser = JSON.parse(localStorage.getItem('silver_store_prod_v1_current_user')) || null;
+    let cart = JSON.parse(localStorage.getItem('silver_store_prod_v1_cart')) || [];
+    let activeCategory = 'Усі';
+    let searchQuery = '';
+
+    function saveState() {
+      localStorage.setItem('silver_store_prod_v1_products', JSON.stringify(products));
+      localStorage.setItem('silver_store_prod_v1_users', JSON.stringify(users));
+      localStorage.setItem('silver_store_prod_v1_orders', JSON.stringify(orders));
+      localStorage.setItem('silver_store_prod_v1_current_user', JSON.stringify(currentUser));
+      localStorage.setItem('silver_store_prod_v1_cart', JSON.stringify(cart));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function renderAuthHeader() {
+      const authArea = document.getElementById('auth-nav-area');
+      if (!currentUser) {
+        authArea.innerHTML = `
+          <button
+            onclick="openAuthModal()"
+            class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition"
+          >
+            Увійти / Реєстрація
+          </button>
+        `;
+        return;
+      }
+
+      if (currentUser.role === 'admin') {
+        authArea.innerHTML = `
+          <button
+            onclick="switchMainView('admin')"
+            class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition"
+          >
+            Адмін-панель
+          </button>
+          <button
+            onclick="logout()"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+          >
+            Вийти
+          </button>
+        `;
+      } else {
+        authArea.innerHTML = `
+          <button
+            onclick="switchMainView('orders')"
+            class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold transition"
+          >
+            Мої замовлення
+          </button>
+          <button
+            onclick="logout()"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+          >
+            Вийти (${currentUser.username})
+          </button>
+        `;
+      }
+    }
+
+    function switchMainView(view) {
+      document.getElementById('view-store').classList.add('hidden');
+      document.getElementById('view-orders').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      if (view === 'admin') {
+        if (!currentUser || currentUser.role !== 'admin') {
+          switchMainView('store');
+          return;
+        }
+        document.getElementById('view-admin').classList.remove('hidden');
+        renderAdminDashboard();
+      } else if (view === 'orders') {
+        if (!currentUser) {
+          openAuthModal();
+          return;
+        }
+        document.getElementById('view-orders').classList.remove('hidden');
+        renderUserOrders();
+      } else {
+        document.getElementById('view-store').classList.remove('hidden');
+        renderCatalog();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+      document.getElementById('auth-error').classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLogin.className = 'py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition';
+        tabReg.className = 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.className = 'py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition';
+        tabLogin.className = 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const found = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+      if (!found) {
+        const err = document.getElementById('auth-error');
+        err.innerText = 'Невірний логін або пароль. Перевірте дані та спробуйте ще раз.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      currentUser = { username: found.username, role: found.role };
+      saveState();
+      closeAuthModal();
+      renderAuthHeader();
+      document.getElementById('login-form').reset();
+
+      if (currentUser.role === 'admin') {
+        showToast('Ви увійшли як Адміністратор');
+        switchMainView('admin');
+      } else {
+        showToast(`Вітаємо, ${currentUser.username}!`);
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      if (username.toLowerCase() === 'admin' || users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        const err = document.getElementById('auth-error');
+        err.innerText = 'Цей нікнейм недоступний або вже зайнятий. Оберіть інший.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = { username, password, role: 'user' };
+      users.push(newUser);
+      currentUser = { username: newUser.username, role: 'user' };
+      saveState();
+      closeAuthModal();
+      renderAuthHeader();
+      document.getElementById('register-form').reset();
+      showToast(`Акаунт ${username} успішно створено!`);
+    }
+
+    function logout() {
+      currentUser = null;
+      saveState();
+      renderAuthHeader();
+      switchMainView('store');
+      showToast('Ви вийшли з акаунту');
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.toLowerCase().trim();
+      renderCatalog();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const categories = ['Усі', ...new Set(products.map(p => p.category))];
+      const tabsEl = document.getElementById('category-tabs');
+      tabsEl.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-emerald-700 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'Усі' || p.category === activeCategory;
+        const matchSearch =
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('products-count').innerText = `Знайдено товарів: ${filtered.length}`;
+      const grid = document.getElementById('products-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+            <p class="text-slate-500 text-sm">За вашим запитом товарів не знайдено.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+          <div class="relative aspect-4/3 bg-slate-100 overflow-hidden">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur text-[11px] font-bold text-slate-800">
+              ${p.category}
+            </span>
+            ${
+              !p.inStock
+                ? '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-[11px] font-semibold">Немає в наявності</span>'
+                : ''
+            }
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-bold text-slate-900 text-base leading-snug mb-1.5">${p.title}</h3>
+            <p class="text-xs text-slate-500 line-clamp-2 mb-4 flex-1">${p.desc}</p>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <span class="text-lg font-extrabold text-slate-900">${p.price.toLocaleString('uk-UA')} ₴</span>
+              <button
+                onclick="addToCart('${p.id}')"
+                ${!p.inStock ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                  p.inStock
+                    ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                    : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                }"
+              >
+                ${p.inStock ? 'У кошик' : 'Очікується'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        renderCart();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product || !product.inStock) return;
+
+      const existing = cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, qty: 1 });
+      }
+      saveState();
+      updateCartBadge();
+      showToast(`Додано у кошик: ${product.title}`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const item = cart.find(i => i.productId === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.productId !== productId);
+      }
+      saveState();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      if (totalQty > 0) {
+        badge.innerText = totalQty;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="text-slate-400 text-sm mb-3">Ваш кошик порожній</p>
+            <button
+              onclick="toggleCart(false)"
+              class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold"
+            >
+              Перейти до покупок
+            </button>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let total = 0;
+
+      container.innerHTML = cart.map(item => {
+        const p = products.find(prod => prod.id === item.productId);
+        if (!p) return '';
+        const subtotal = p.price * item.qty;
+        total += subtotal;
+        return `
+          <div class="flex items-center gap-3.5 p-3 rounded-xl border border-slate-200 bg-white">
+            <img src="${p.image}" alt="${p.title}" class="w-16 h-16 rounded-lg object-cover bg-slate-100" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-slate-900 truncate">${p.title}</h4>
+              <p class="text-xs font-extrabold text-emerald-700 mt-0.5">${p.price.toLocaleString('uk-UA')} ₴</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="changeCartQty('${p.id}', -1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold">-</button>
+                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button onclick="changeCartQty('${p.id}', 1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total-price').innerText = `${total.toLocaleString('uk-UA')} ₴`;
+    }
+
+    function openCheckoutModal() {
+      toggleCart(false);
+      if (!currentUser) {
+        showToast('Увійдіть або зареєструйтеся для оформлення замовлення');
+        openAuthModal();
+        return;
+      }
+      const total = cart.reduce((sum, item) => {
+        const p = products.find(prod => prod.id === item.productId);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+      document.getElementById('checkout-summary-total').innerText = `${total.toLocaleString('uk-UA')} ₴`;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const orderItems = cart.map(item => {
+        const p = products.find(prod => prod.id === item.productId);
+        return {
+          title: p.title,
+          price: p.price,
+          qty: item.qty
+        };
+      });
+      const total = orderItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const newOrder = {
+        id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+        username: currentUser.username,
+        customerName: document.getElementById('checkout-name').value.trim(),
+        phone: document.getElementById('checkout-phone').value.trim(),
+        delivery: document.getElementById('checkout-delivery').value,
+        payment: document.getElementById('checkout-payment').value,
+        address: document.getElementById('checkout-address').value.trim(),
+        items: orderItems,
+        total,
+        status: 'Нове',
+        createdAt: new Date().toLocaleString('uk-UA')
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveState();
+      updateCartBadge();
+      closeCheckoutModal();
+      e.target.reset();
+      showToast(`Замовлення ${newOrder.id} успішно оформлено!`);
+      if (currentUser.role !== 'admin') {
+        switchMainView('orders');
+      }
+    }
+
+    function getStatusBadge(status) {
+      const styles = {
+        'Нове': 'bg-blue-50 text-blue-700 border-blue-200',
+        'В обробці': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Відправлено': 'bg-purple-50 text-purple-700 border-purple-200',
+        'Виконано': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Скасовано': 'bg-red-50 text-red-700 border-red-200'
+      };
+      const cls = styles[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${cls}">${status}</span>`;
+    }
+
+    function renderUserOrders() {
+      const list = document.getElementById('user-orders-list');
+      const myOrders = orders.filter(o => o.username === currentUser.username);
+
+      if (myOrders.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+            <p class="text-slate-500 text-sm mb-4">У вас ще немає оформлених замовлень.</p>
+            <button
+              onclick="switchMainView('store')"
+              class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold"
+            >
+              Перейти до каталогу
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = myOrders.map(o => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="font-extrabold text-slate-900 text-sm">${o.id}</span>
+              <span class="text-xs text-slate-400 ml-2">${o.createdAt}</span>
+            </div>
+            ${getStatusBadge(o.status)}
+          </div>
+          <div class="py-4 space-y-2">
+            ${o.items.map(i => `
+              <div class="flex justify-between text-xs text-slate-700">
+                <span>${i.title} × ${i.qty}</span>
+                <span class="font-semibold">${(i.price * i.qty).toLocaleString('uk-UA')} ₴</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>${o.delivery}: ${o.address} (${o.payment})</span>
+            <span class="text-sm font-extrabold text-slate-900">Разом: ${o.total.toLocaleString('uk-UA')} ₴</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchAdminTab(tab) {
+      const prodPanel = document.getElementById('admin-panel-products');
+      const ordPanel = document.getElementById('admin-panel-orders');
+      const tabProd = document.getElementById('admin-tab-products');
+      const tabOrd = document.getElementById('admin-tab-orders');
+
+      if (tab === 'products') {
+        prodPanel.classList.remove('hidden');
+        ordPanel.classList.add('hidden');
+        tabProd.className = 'px-4 py-2.5 text-sm font-bold border-b-2 border-emerald-700 text-emerald-800 transition';
+        tabOrd.className = 'px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+      } else {
+        prodPanel.classList.add('hidden');
+        ordPanel.classList.remove('hidden');
+        tabOrd.className = 'px-4 py-2.5 text-sm font-bold border-b-2 border-emerald-700 text-emerald-800 transition';
+        tabProd.className = 'px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+      }
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('stat-products').innerText = products.length;
+      document.getElementById('stat-orders').innerText = orders.length;
+      const revenue = orders
+        .filter(o => o.status !== 'Скасовано')
+        .reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('stat-revenue').innerText = `${revenue.toLocaleString('uk-UA')} ₴`;
+
+      const tbody = document.getElementById('admin-products-tbody');
+      tbody.innerHTML = products.map(p => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${p.image}" alt="" class="w-10 h-10 rounded-lg object-cover bg-slate-100" />
+              <span class="font-bold text-slate-900">${p.title}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 text-slate-600">${p.category}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-900">${p.price.toLocaleString('uk-UA')} ₴</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${
+              p.inStock ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
+            }">
+              ${p.inStock ? 'В наявності' : 'Немає'}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-right space-x-2">
+            <button
+              onclick="openProductModal('${p.id}')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+            >
+              Редагувати
+            </button>
+            <button
+              onclick="deleteProduct('${p.id}')"
+              class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition"
+            >
+              Видалити
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      const ordersContainer = document.getElementById('admin-panel-orders');
+      if (orders.length === 0) {
+        ordersContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-sm text-slate-500">
+            Замовлень від клієнтів поки немає.
+          </div>
+        `;
+        return;
+      }
+
+      const statuses = ['Нове', 'В обробці', 'Відправлено', 'Виконано', 'Скасовано'];
+      ordersContainer.innerHTML = orders.map(o => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="font-extrabold text-slate-900 text-sm">${o.id}</span>
+              <span class="text-xs text-slate-500 ml-2">Покупець: <b>${o.customerName}</b> (@${o.username}) • ${o.phone}</span>
+              <span class="block text-[11px] text-slate-400 mt-0.5">${o.createdAt}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-slate-500">Статус:</label>
+              <select
+                onchange="updateOrderStatus('${o.id}', this.value)"
+                class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50 outline-none focus:border-emerald-600"
+              >
+                ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="py-3 space-y-1.5">
+            ${o.items.map(i => `
+              <div class="flex justify-between text-xs text-slate-700">
+                <span>${i.title} × ${i.qty}</span>
+                <span class="font-semibold">${(i.price * i.qty).toLocaleString('uk-UA')} ₴</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span>Доставка: <b>${o.delivery}</b> — ${o.address} (${o.payment})</span>
+            <span class="text-sm font-extrabold text-emerald-700">Сума: ${o.total.toLocaleString('uk-UA')} ₴</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProductModal(productId = null) {
+      const modal = document.getElementById('product-modal');
+      const titleEl = document.getElementById('product-modal-title');
+
+      if (productId) {
+        const p = products.find(item => item.id === productId);
+        if (!p) return;
+        titleEl.innerText = 'Редагувати товар';
+        document.getElementById('prod-id').value = p.id;
+        document.getElementById('prod-title').value = p.title;
+        document.getElementById('prod-category').value = p.category;
+        document.getElementById('prod-price').value = p.price;
+        document.getElementById('prod-image').value = p.image;
+        document.getElementById('prod-desc').value = p.desc;
+        document.getElementById('prod-stock').checked = p.inStock;
+      } else {
+        titleEl.innerText = 'Додати новий товар';
+        document.getElementById('prod-id').value = '';
+        document.getElementById('prod-title').value = '';
+        document.getElementById('prod-category').value = '';
+        document.getElementById('prod-price').value = '';
+        document.getElementById('prod-image').value = '';
+        document.getElementById('prod-desc').value = '';
+        document.getElementById('prod-stock').checked = true;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function handleProductSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value;
+      const data = {
+        title: document.getElementById('prod-title').value.trim(),
+        category: document.getElementById('prod-category').value.trim(),
+        price: Number(document.getElementById('prod-price').value),
+        image: document.getElementById('prod-image').value.trim(),
+        desc: document.getElementById('prod-desc').value.trim(),
+        inStock: document.getElementById('prod-stock').checked
+      };
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], ...data };
+          showToast('Товар оновлено');
+        }
+      } else {
+        products.unshift({
+          id: 'p' + Date.now(),
+          ...data
+        });
+        showToast('Новий товар додано в каталог');
+      }
+
+      saveState();
+      closeProductModal();
+      renderAdminDashboard();
+      renderCatalog();
+    }
+
+    function deleteProduct(productId) {
+      products = products.filter(p => p.id !== productId);
+      cart = cart.filter(c => c.productId !== productId);
+      saveState();
+      updateCartBadge();
+      renderAdminDashboard();
+      renderCatalog();
+      showToast('Товар видалено з каталогу');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      saveState();
+      renderAdminDashboard();
+      showToast(`Статус замовлення ${orderId} змінено на «${newStatus}»`);
+    }
+
+    renderAuthHeader();
+    renderCatalog();
+    updateCartBadge();
+  </script>
+</body>
+</html>
